@@ -1,0 +1,1 @@
+[Sintáctico] línea 9, col 1: Se esperaba '$' y llegó 'ñ'

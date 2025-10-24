@@ -1,0 +1,30 @@
+TABLA LL(1)
+NT\t$	(	)	*	+	,	-	/	;	<	=	==	>	class	id	int	number	return	void	{	}
+MemberList	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	Member MemberList	 	 	Member MemberList	 	ε	
+ArgRest	 	 	ε	 	 	, Expr ArgRest	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	
+VarDecl	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	Type id ;	 	 	Type id ;	 	 	
+ClassDecl	 	 	 	 	 	 	 	 	 	 	 	 	 	class id { MemberList }	 	 	 	 	 	 	 	
+ArgList	 	Expr ArgRest	ε	 	 	 	 	 	 	 	 	 	 	 	Expr ArgRest	 	Expr ArgRest	 	 	 	 	
+Param	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	Type id	 	 	Type id	 	 	
+Expr	 	Term ExprP	 	 	 	 	 	 	 	 	 	 	 	 	Term ExprP	 	Term ExprP	 	 	 	 	
+Stmt	 	 	 	 	 	 	 	 	 	 	 	 	 	 	Assign	VarDecl	 	Return	VarDecl	 	 	
+Return	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	return Expr ;	 	 	 	
+ParamList	 	 	ε	 	 	 	 	 	 	 	 	 	 	 	 	Param ParamRest	 	 	Param ParamRest	 	 	
+Block	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	{ StmtList }	 	
+Type	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	int	 	 	void	 	 	
+StmtList	 	 	 	 	 	 	 	 	 	 	 	 	 	 	Stmt StmtList	Stmt StmtList	 	Stmt StmtList	Stmt StmtList	 	ε	
+Factor	 	( Expr )	 	 	 	 	 	 	 	 	 	 	 	 	id	 	number	 	 	 	 	
+Call	 	 	 	 	 	 	 	 	 	 	 	 	 	 	id ( ArgList )	 	 	 	 	 	 	
+Prog	 	 	 	 	 	 	 	 	 	 	 	 	 	ClassDecl	 	 	 	 	 	 	 	
+TermP	 	 	ε	* Factor TermP	ε	ε	ε	/ Factor TermP	ε	 	 	 	 	 	 	 	 	 	 	 	 	
+MethodDecl	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	Type id ( ParamList ) Block	 	 	Type id ( ParamList ) Block	 	 	
+Assign	 	 	 	 	 	 	 	 	 	 	 	 	 	 	id = Expr ;	 	 	 	 	 	 	
+Member	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	MethodDecl	 	 	MethodDecl	 	 	
+Term	 	Factor TermP	 	 	 	 	 	 	 	 	 	 	 	 	Factor TermP	 	Factor TermP	 	 	 	 	
+ExprP	 	 	ε	 	+ Term ExprP	ε	- Term ExprP	 	ε	 	 	 	 	 	 	 	 	 	 	 	 	
+ParamRest	 	 	ε	 	 	, Param ParamRest	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	
+
+Conflictos:
+- Conflicto en M[Member,int]: 'MethodDecl' vs 'VarDecl'
+- Conflicto en M[Member,void]: 'MethodDecl' vs 'VarDecl'
+- Conflicto en M[Stmt,id]: 'Assign' vs 'Call ;'

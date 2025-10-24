@@ -1,0 +1,5 @@
+RuntimeError: No se encontró el ejecutable 'dot' en PATH.
+Traceback (most recent call last):
+  File "c:\Users\jrodr\OneDrive\Escritorio\Proyecto Lenguajes\analizador.py", line 371, in run
+    raise RuntimeError("No se encontró el ejecutable 'dot' en PATH.")
+RuntimeError: No se encontró el ejecutable 'dot' en PATH.

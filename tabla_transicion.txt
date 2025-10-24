@@ -1,0 +1,27 @@
+TABLA LL(1)
+NT\t$	(	)	*	+	,	-	/	;	<	=	==	>	class	id	int	number	return	void	{	}
+ListaArgumentos	 	Expresión RestoArgumentos	ε	 	 	 	 	 	 	 	 	 	 	 	Expresión RestoArgumentos	 	Expresión RestoArgumentos	 	 	 	 	
+Factor	 	( Expresión )	 	 	 	 	 	 	 	 	 	 	 	 	id	 	number	 	 	 	 	
+DeclaraciónClase	 	 	 	 	 	 	 	 	 	 	 	 	 	class id { ListaMiembros }	 	 	 	 	 	 	 	
+ListaParámetros	 	 	ε	 	 	 	 	 	 	 	 	 	 	 	 	Parámetro RestoParámetros	 	 	Parámetro RestoParámetros	 	 	
+Término	 	Factor TérminoP	 	 	 	 	 	 	 	 	 	 	 	 	Factor TérminoP	 	Factor TérminoP	 	 	 	 	
+DeclaraciónMétodo	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	Tipo id ( ListaParámetros ) Bloque	 	 	Tipo id ( ListaParámetros ) Bloque	 	 	
+Bloque	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	{ ListaSentencias }	 	
+ExpresiónP	 	 	ε	 	+ Término ExpresiónP	ε	- Término ExpresiónP	 	ε	 	 	 	 	 	 	 	 	 	 	 	 	
+Expresión	 	Término ExpresiónP	 	 	 	 	 	 	 	 	 	 	 	 	Término ExpresiónP	 	Término ExpresiónP	 	 	 	 	
+TérminoP	 	 	ε	* Factor TérminoP	ε	ε	ε	/ Factor TérminoP	ε	 	 	 	 	 	 	 	 	 	 	 	 	
+Tipo	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	int	 	 	void	 	 	
+RestoParámetros	 	 	ε	 	 	, Parámetro RestoParámetros	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	
+Parámetro	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	Tipo id	 	 	Tipo id	 	 	
+Llamada	 	 	 	 	 	 	 	 	 	 	 	 	 	 	id ( ListaArgumentos )	 	 	 	 	 	 	
+DeclaraciónVariable	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	Tipo id ;	 	 	Tipo id ;	 	 	
+Miembro	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	Tipo id MiembroP	 	 	Tipo id MiembroP	 	 	
+SentP	 	( ListaArgumentos ) ;	 	 	 	 	 	 	 	 	= Expresión ;	 	 	 	 	 	 	 	 	 	 	
+Retorno	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	return Expresión ;	 	 	 	
+ListaSentencias	 	 	 	 	 	 	 	 	 	 	 	 	 	 	Sentencia ListaSentencias	Sentencia ListaSentencias	 	Sentencia ListaSentencias	Sentencia ListaSentencias	 	ε	
+Programa	 	 	 	 	 	 	 	 	 	 	 	 	 	DeclaraciónClase	 	 	 	 	 	 	 	
+Sentencia	 	 	 	 	 	 	 	 	 	 	 	 	 	 	id SentP	DeclaraciónVariable	 	Retorno	DeclaraciónVariable	 	 	
+ListaMiembros	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	Miembro ListaMiembros	 	 	Miembro ListaMiembros	 	ε	
+MiembroP	 	( ListaParámetros ) Bloque	 	 	 	 	 	 	;	 	 	 	 	 	 	 	 	 	 	 	 	
+Asignación	 	 	 	 	 	 	 	 	 	 	 	 	 	 	id = Expresión ;	 	 	 	 	 	 	
+RestoArgumentos	 	 	ε	 	 	, Expresión RestoArgumentos	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	
